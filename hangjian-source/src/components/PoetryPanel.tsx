@@ -50,6 +50,13 @@ export function PoetryPanel({
 }: PoetryPanelProps) {
   const [copiedId, setCopiedId] = useState("");
 
+  // 0. 自訂 Gemini API Key 狀態 (BYOK)
+  const [customKey, setCustomKey] = useState(() => localStorage.getItem("moonlight_gemini_key") || "");
+  const [showKeyBox, setShowKeyBox] = useState(false);
+  const [isCheckingKey, setIsCheckingKey] = useState(false);
+  const [keyStatusMsg, setKeyStatusMsg] = useState("");
+  const [lastKeySource, setLastKeySource] = useState<"user" | "server" | "">("");
+
   // 1. 詞彙檢索狀態
   const [kw, setKw] = useState("");
   const [styleFilter, setStyleFilter] = useState("全部風格");
@@ -89,20 +96,53 @@ export function PoetryPanel({
     setTimeout(() => setCopiedId(""), 1400);
   };
 
-  const safeFetch = async (endpoint: string, payload: object) => {
+  const buildHeaders = () => {
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (customKey.trim()) {
+      headers["X-Gemini-Key"] = customKey.trim();
+    }
+    return headers;
+  };
+
+  const safeFetch = async (endpoint: string, payload: object = {}) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
     try {
       const res = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: buildHeaders(),
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
       const data = await res.json();
+      if (data?.key_source) {
+        setLastKeySource(data.key_source);
+      }
       return { ok: res.ok, data };
     } finally {
       clearTimeout(timer);
+    }
+  };
+
+  // 驗證自訂 Key (/api/check_key)
+  const handleVerifyKey = async () => {
+    if (!customKey.trim()) {
+      setKeyStatusMsg("請先輸入 Gemini API Key");
+      return;
+    }
+    setIsCheckingKey(true);
+    setKeyStatusMsg("");
+    try {
+      const { ok, data } = await safeFetch("/api/check_key");
+      if (ok && data.status === "success") {
+        setKeyStatusMsg(`✅ 驗證成功（使用模型：${data.model}）`);
+      } else {
+        setKeyStatusMsg(`❌ ${data.message || "金鑰無效"}`);
+      }
+    } catch {
+      setKeyStatusMsg("⚠️ 連線逾時（Render 喚醒約需 20 秒，請再按一次測試）");
+    } finally {
+      setIsCheckingKey(false);
     }
   };
 
@@ -174,7 +214,7 @@ export function PoetryPanel({
     }
   };
 
-  // API 4: /api/story_bible_scan (完全對齊 bible_text 與 draft_text)
+  // API 4: /api/story_bible_scan
   const handleCheckConsistency = async () => {
     if (!bibleSetting.trim() || !bibleDraft.trim()) return;
     setIsChecking(true);
@@ -195,7 +235,7 @@ export function PoetryPanel({
     }
   };
 
-  // API 5: /api/outline_wizard (完全對齊 genre, goal, antagonist, worldview)
+  // API 5: /api/outline_wizard
   const handleOutline = async () => {
     setIsOutlining(true);
     try {
@@ -219,6 +259,74 @@ export function PoetryPanel({
 
   return (
     <div className="scroll">
+      {/* 自訂 API Key (BYOK) 折疊設定條 */}
+      <div className="card" style={{ marginBottom: "10px", padding: "8px 10px" }}>
+        <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
+          <span className="lbl" style={{ margin: 0, fontWeight: 600 }}>
+            🔑 {customKey.trim() ? "已啟用個人 API Key" : "使用公用免費額度"}
+            {lastKeySource === "user" && "（上次：個人額度）"}
+            {lastKeySource === "server" && "（上次：公用額度）"}
+          </span>
+          <button
+            className="flat"
+            style={{ fontSize: "12px", color: "var(--seal)" }}
+            onClick={() => setShowKeyBox((v) => !v)}
+          >
+            {showKeyBox ? "收起 ▲" : "設定金鑰 ▼"}
+          </button>
+        </div>
+
+        {showKeyBox && (
+          <div className="stack" style={{ marginTop: "8px", gap: "6px" }}>
+            <div className="row">
+              <input
+                type="password"
+                placeholder="貼上個人 Gemini API Key（AIza...）"
+                value={customKey}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setCustomKey(val);
+                  setKeyStatusMsg("");
+                  if (val.trim()) {
+                    localStorage.setItem("moonlight_gemini_key", val.trim());
+                  } else {
+                    localStorage.removeItem("moonlight_gemini_key");
+                  }
+                }}
+              />
+              <button
+                className="btn-sage"
+                style={{ flexShrink: 0 }}
+                onClick={handleVerifyKey}
+                disabled={isCheckingKey || !customKey.trim()}
+              >
+                {isCheckingKey ? "測試中" : "測試"}
+              </button>
+              {customKey && (
+                <button
+                  className="flat"
+                  style={{ flexShrink: 0 }}
+                  onClick={() => {
+                    setCustomKey("");
+                    setKeyStatusMsg("");
+                    setLastKeySource("");
+                    localStorage.removeItem("moonlight_gemini_key");
+                  }}
+                >
+                  清除
+                </button>
+              )}
+            </div>
+            <div className="sub" style={{ fontSize: "11px" }}>
+              金鑰僅暫存於您的瀏覽器，不會寫入伺服器資料庫；公用額度用完時可隨時填入繼續創作。
+            </div>
+            {keyStatusMsg && (
+              <div style={{ fontSize: "12px", fontWeight: 500 }}>{keyStatusMsg}</div>
+            )}
+          </div>
+        )}
+      </div>
+
       {/* 1. 詞彙庫 */}
       {activeSubTab === "lexicon" && (
         <div className="stack">
@@ -467,7 +575,7 @@ export function PoetryPanel({
         </div>
       )}
 
-      {/* 5. 大綱精靈 (對應後端 OUTLINE_PROMPTS 的 6 個鍵值) */}
+      {/* 5. 大綱精靈 */}
       {activeSubTab === "outline" && (
         <div className="stack">
           <div className="field" style={{ marginBottom: 4 }}>

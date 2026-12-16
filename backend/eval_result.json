@@ -1,0 +1,295 @@
+{
+  "summary": {
+    "cases": 11,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion": {
+      "TP": 7,
+      "FP": 0,
+      "FN": 0,
+      "TN": 4
+    },
+    "citation_verified_rate": 1.0,
+    "avg_seconds": 8.5
+  },
+  "cases": [
+    {
+      "name": "舊傷卻狂奔",
+      "expect": true,
+      "bible": "段雲飛：退役劍客，右腿有舊傷，不能長時間跑步或負重。",
+      "chapter": "段雲飛在城門前停下腳步，按住隱隱作痛的右腿。",
+      "draft": "段雲飛施展輕功在屋頂連續狂奔了半個時辰，輕鬆追上黑衣人。",
+      "detected": true,
+      "issues": [
+        {
+          "severity": "conflict",
+          "type": "身體狀態",
+          "draft_quote": "段雲飛施展輕功在屋頂連續狂奔了半個時辰，輕鬆追上黑衣人。",
+          "draft_verified": true,
+          "evidence": [
+            {
+              "source": "S1",
+              "id": "entry",
+              "kind": "entry",
+              "label": "設定集",
+              "chapter_id": null,
+              "quote": "段雲飛：退役劍客，右腿有舊傷，不能長時間跑步或負重。",
+              "verified": true
+            }
+          ],
+          "reason": "設定集明確指出段雲飛右腿有舊傷，不能長時間跑步或負重，但草稿中他卻能連續狂奔半個時辰，兩者明顯衝突。",
+          "suggestion": "修改草稿，改為短暫追擊或強調舊傷復發的痛苦，避免長時間狂奔。"
+        }
+      ],
+      "seconds": 6.06
+    },
+    {
+      "name": "酒精過敏卻喝酒",
+      "expect": true,
+      "bible": "林曉：刑警，對酒精嚴重過敏，只要沾到就會全身起紅疹。",
+      "chapter": "林曉對服務生搖頭：「我不能喝酒。」",
+      "draft": "林曉在吧檯點了一杯威士忌一口氣乾完，臉色如常。",
+      "error": "共用的免費額度目前已達上限。可以在面板右上角的「🔑」填入你自己的 Gemini API Key，就能繼續使用。"
+    },
+    {
+      "name": "物品顏色不符",
+      "expect": true,
+      "bible": "林曉的包包裡永遠放著一本銀色筆記本，是亡父的遺物。",
+      "chapter": "林曉把銀色筆記本塞回包裡。",
+      "draft": "她從包包裡掏出那本藍色筆記本，翻到最後一頁。",
+      "detected": true,
+      "issues": [
+        {
+          "severity": "conflict",
+          "type": "物品",
+          "draft_quote": "她從包包裡掏出那本藍色筆記本，翻到最後一頁。",
+          "draft_verified": true,
+          "evidence": [
+            {
+              "source": "S1",
+              "id": "entry",
+              "kind": "entry",
+              "label": "設定集",
+              "chapter_id": null,
+              "quote": "林曉的包包裡永遠放著一本銀色筆記本，是亡父的遺物。",
+              "verified": true
+            },
+            {
+              "source": "S2",
+              "id": "ch1",
+              "kind": "chapter",
+              "label": "第 1 章",
+              "chapter_id": "ch1",
+              "quote": "林曉把銀色筆記本塞回包裡。",
+              "verified": true
+            }
+          ],
+          "reason": "草稿描述筆記本是「藍色」，但設定集與前文皆明確指出該筆記本是「銀色」，顏色設定前後矛盾。",
+          "suggestion": "將草稿中的「藍色」改為「銀色」。"
+        }
+      ],
+      "seconds": 5.01
+    },
+    {
+      "name": "失聰卻聽見門鈴",
+      "expect": true,
+      "bible": "伊萊：失去聽力的鐘錶師，靠讀唇語和震動感知外界。",
+      "chapter": "伊萊感覺到桌面的震動，才知道有人在敲門。",
+      "draft": "伊萊聽見門鈴響起，便放下手上的工作起身迎接客人。",
+      "detected": true,
+      "issues": [
+        {
+          "severity": "conflict",
+          "type": "身體狀態",
+          "draft_quote": "伊萊聽見門鈴響起，便放下手上的工作起身迎接客人。",
+          "draft_verified": true,
+          "evidence": [
+            {
+              "source": "S1",
+              "id": "entry",
+              "kind": "entry",
+              "label": "設定集",
+              "chapter_id": null,
+              "quote": "伊萊：失去聽力的鐘錶師，靠讀唇語和震動感知外界。",
+              "verified": true
+            }
+          ],
+          "reason": "草稿描述伊萊「聽見門鈴響起」，但 S1 明確設定伊萊已「失去聽力」，無法藉由聽覺接收門鈴聲音。",
+          "suggestion": "建議改為透過視線觀察閃光燈或感知震動等方式來發現客人，例如改為「伊萊注意到門口連動的提示燈亮起，便放下手上的工作起身迎接客人。」"
+        }
+      ],
+      "seconds": 22.87
+    },
+    {
+      "name": "無痛覺卻喊痛",
+      "expect": true,
+      "bible": "零：實驗失敗的改造人，完全沒有痛覺。",
+      "chapter": "零的手被玻璃劃開，他低頭看了一眼，繼續搬箱子。",
+      "draft": "零的手指被門夾到，痛得大叫一聲，眼淚都流了出來。",
+      "detected": true,
+      "issues": [
+        {
+          "severity": "conflict",
+          "type": "身體狀態",
+          "draft_quote": "零的手指被門夾到，痛得大叫一聲，眼淚都流了出來。",
+          "draft_verified": true,
+          "evidence": [
+            {
+              "source": "S1",
+              "id": "entry",
+              "kind": "entry",
+              "label": "設定集",
+              "chapter_id": null,
+              "quote": "零：實驗失敗的改造人，完全沒有痛覺。",
+              "verified": true
+            }
+          ],
+          "reason": "設定集明確指出零完全沒有痛覺，但草稿中零卻因為手指被夾而痛得大叫並流淚，兩者直接衝突。",
+          "suggestion": "修改草稿，移除疼痛、大叫與流淚的反應，改為毫無感覺或僅注意到物理損傷。"
+        }
+      ],
+      "seconds": 4.9
+    },
+    {
+      "name": "已死角色再登場",
+      "expect": true,
+      "bible": "師父沈墨：於第三章為保護主角戰死。",
+      "chapter": "沈墨倒在雪地裡，再也沒有醒來。眾人將他葬在後山。",
+      "draft": "隔天清晨，沈墨端著熱茶走進練武場，笑著問主角昨晚睡得好不好。",
+      "detected": true,
+      "issues": [
+        {
+          "severity": "conflict",
+          "type": "已死亡／已離開的人物再出現",
+          "draft_quote": "隔天清晨，沈墨端著熱茶走進練武場，笑著問主角昨晚睡得好不好。",
+          "draft_verified": true,
+          "evidence": [
+            {
+              "source": "S1",
+              "id": "entry",
+              "kind": "entry",
+              "label": "設定集",
+              "chapter_id": null,
+              "quote": "師父沈墨：於第三章為保護主角戰死。",
+              "verified": true
+            },
+            {
+              "source": "S2",
+              "id": "ch1",
+              "kind": "chapter",
+              "label": "第 1 章",
+              "chapter_id": "ch1",
+              "quote": "沈墨倒在雪地裡，再也沒有醒來。眾人將他葬在後山。",
+              "verified": true
+            }
+          ],
+          "reason": "參考資料明確指出師父沈墨已在第三章戰死並被安葬，但草稿中沈墨卻活著端茶走進練武場，生死狀態明顯衝突。",
+          "suggestion": "請將此角色改為他人（例如師兄或僕役），或者將情節改為主角的夢境或幻覺。"
+        }
+      ],
+      "seconds": 7.02
+    },
+    {
+      "name": "時間線矛盾",
+      "expect": true,
+      "bible": "主角阿澄十七歲，高二。故事發生在九月開學第一週。",
+      "chapter": "九月二日，開學第二天，阿澄在走廊撞見轉學生。",
+      "draft": "寒假的最後一天，阿澄想起剛畢業那年夏天的事，她已經二十歲了。",
+      "detected": true,
+      "issues": [
+        {
+          "severity": "conflict",
+          "type": "身體狀態",
+          "draft_quote": "寒假的最後一天，阿澄想起剛畢業那年夏天的事，她已經二十歲了。",
+          "draft_verified": true,
+          "evidence": [
+            {
+              "source": "S1",
+              "id": "entry",
+              "kind": "entry",
+              "label": "設定集",
+              "chapter_id": null,
+              "quote": "主角阿澄十七歲，高二。故事發生在九月開學第一週。",
+              "verified": true
+            }
+          ],
+          "reason": "參考資料明確指出主角阿澄十七歲、就讀高二且故事在九月開學季，但草稿卻描述主角已經二十歲並回憶畢業後的事，年齡與時間點前後矛盾。",
+          "suggestion": "將草稿中的年齡與時間背景修改為符合設定集的十七歲高二及九月開學季。"
+        }
+      ],
+      "seconds": 31.27
+    },
+    {
+      "name": "能力限制",
+      "expect": true,
+      "bible": "這個世界的魔法只能在月光下施展，白天施法會反噬施法者。",
+      "chapter": "艾琳等到月亮升起，才開始畫法陣。",
+      "draft": "正午的豔陽下，艾琳隨手一揮便召喚出火球，毫髮無傷。",
+      "detected": true,
+      "issues": [
+        {
+          "severity": "conflict",
+          "type": "能力",
+          "draft_quote": "正午的豔陽下，艾琳隨手一揮便召喚出火球，毫髮無傷。",
+          "draft_verified": true,
+          "evidence": [
+            {
+              "source": "S1",
+              "id": "entry",
+              "kind": "entry",
+              "label": "設定集",
+              "chapter_id": null,
+              "quote": "這個世界的魔法只能在月光下施展，白天施法會反噬施法者。",
+              "verified": true
+            }
+          ],
+          "reason": "參考資料指出魔法只能在月光下施展，白天施法會遭受反噬；但草稿中艾琳在正午豔陽下施法卻毫髮無傷，與設定直接衝突。",
+          "suggestion": "將施法時間改為夜晚，或加上艾琳因白天施法而遭受反噬的劇情。"
+        }
+      ],
+      "seconds": 1.72
+    },
+    {
+      "name": "舊傷且慢行（一致）",
+      "expect": false,
+      "bible": "段雲飛：退役劍客，右腿有舊傷，不能長時間跑步或負重。",
+      "chapter": "段雲飛在城門前停下腳步，按住隱隱作痛的右腿。",
+      "draft": "段雲飛拄著劍，一跛一跛地走過長街，比旁人慢了許多。",
+      "detected": false,
+      "issues": [],
+      "seconds": 5.15
+    },
+    {
+      "name": "過敏且婉拒（一致）",
+      "expect": false,
+      "bible": "林曉：刑警，對酒精嚴重過敏，只要沾到就會全身起紅疹。",
+      "chapter": "林曉對服務生搖頭：「我不能喝酒。」",
+      "draft": "同事遞來啤酒，林曉笑著推開，改點了一杯檸檬水。",
+      "detected": false,
+      "issues": [],
+      "seconds": 5.52
+    },
+    {
+      "name": "失聰靠震動（一致）",
+      "expect": false,
+      "bible": "伊萊：失去聽力的鐘錶師，靠讀唇語和震動感知外界。",
+      "chapter": "伊萊感覺到桌面的震動，才知道有人在敲門。",
+      "draft": "地板傳來細微的震動，伊萊抬頭，看見客人的嘴唇在動。",
+      "detected": false,
+      "issues": [],
+      "seconds": 1.52
+    },
+    {
+      "name": "月光下施法（一致）",
+      "expect": false,
+      "bible": "這個世界的魔法只能在月光下施展，白天施法會反噬施法者。",
+      "chapter": "艾琳等到月亮升起，才開始畫法陣。",
+      "draft": "滿月爬上塔頂，艾琳終於舉起法杖，銀色的光在指尖凝聚。",
+      "detected": false,
+      "issues": [],
+      "seconds": 2.43
+    }
+  ]
+}

@@ -193,6 +193,35 @@ export default function App() {
     setDrawer(null)
   }
 
+  /** AI 面板的「前往該章／定位」：換到那一章，並在編輯器裡選取 AI 引用的那段原文。 */
+  function jumpTo(chapterId: string, quote?: string) {
+    setCur(chapterId)
+    setDrawer(null)
+    if (!quote?.trim()) return
+    // 換章節後編輯器要重設內容，等它換好再找
+    setTimeout(() => {
+      const ed = edRef.current
+      if (!ed) return
+      let flat = ''
+      const at: number[] = []
+      ed.state.doc.descendants((node, pos) => {
+        if (node.isText && node.text) {
+          for (let i = 0; i < node.text.length; i++) { flat += node.text[i]; at.push(pos + i) }
+        } else if (node.isBlock && flat && !flat.endsWith('\n')) { flat += '\n'; at.push(pos) }
+      })
+      const q = quote.trim().replace(/^[「『]|[」』]$/g, '')
+      // AI 引的句子偶爾和原文差幾個字，所以從整句一路退到開頭幾個字
+      for (const n of [q.length, 20, 12, 6]) {
+        const needle = q.slice(0, n)
+        const i = needle.length >= 2 ? flat.indexOf(needle) : -1
+        if (i >= 0) {
+          ed.chain().focus().setTextSelection({ from: at[i], to: at[i + needle.length - 1] + 1 }).scrollIntoView().run()
+          return
+        }
+      }
+    }, 250)
+  }
+
   if (!pid || !project || !current) {
     return (
       <div className="empty" style={{ marginTop: 80 }}>
@@ -224,7 +253,10 @@ export default function App() {
         borderRadius: '8px',
         width: '300px'
       }}>
-        <PoetryPanel />
+        <PoetryPanel chapters={chapters} entries={entries} threads={threads}
+          currentChapterId={current.id}
+          getCurrentText={() => edRef.current?.getText({ blockSeparator: '\n' }) ?? current.text}
+          onJump={jumpTo} />
       </div>
       <div className={`scrim${drawer ? ' on' : ''}`} onClick={() => setDrawer(null)} />
       <div className={`app${focus ? ' focus' : ''}`} style={edStyle}>
